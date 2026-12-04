@@ -1,0 +1,52 @@
+# secrets
+.env
+.env.*
+.dev.vars
+*.pem
+*.key
+
+# python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# rendered audio
+*.mp3
+*.wav
+*.flac
+*.ogg
+*.m4a
+
+# soundfonts and sample libraries
+soundfonts/
+sf2/
+*.sf2
+*.sf3
+*.sfz
+
+# build outputs and caches
+out/
+tmp/
+narration/
+site/
+deploy/public/
+*.zip
+*.log
+
+# generated share cards and probe output
+cards/*.html
+cards/*.png
+cards/*.jpg
+cards/gen/
+cards/cx/
+cards/rb/
+probe/*.mid
+probe/*.png
+
+# cloudflare / node
+.wrangler/
+node_modules/
+
+# os
+.DS_Store

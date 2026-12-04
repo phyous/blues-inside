@@ -1,0 +1,296 @@
+<title>The Blues Was Already There</title>
+<meta name="description" content="Five classical themes taken to Havana, Buenos Aires, Kingston, Harlem, the Delta and church, with a narrator calling the changes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* layout: one column (max 860px). The "console" is the trip: route of stops as the scrubber, a live piano roll, one big narration line, controls.
+   Tracks are poster rows below; the essays fold away. Dark listening room by choice; each track brings its own colour world. */
+:root{ color-scheme:dark;
+  --bg:#1a1410; --bg2:#241b15; --fg:#f6ead2; --muted:#a89270; --acc:#f2a541; --acc2:#37b8a8; --line:#3a2e24;
+  --display:"Fraunces",Georgia,serif; --ui:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif; --mono:"JetBrains Mono",ui-monospace,Menlo,monospace; }
+body[data-track="two-am"]{ --bg:#0d1220; --bg2:#151c30; --fg:#eaeffa; --muted:#8e98b6; --acc:#a6bdff; --acc2:#e8c37a; --line:#263052 }
+body[data-track="eight-chords"]{ --bg:#1c1118; --bg2:#281a23; --fg:#fbeff2; --muted:#b596a3; --acc:#ff9ecb; --acc2:#7fd1ff; --line:#45293a }
+body[data-track="rent-party"]{ --bg:#1b1511; --bg2:#261d16; --fg:#f3e6cf; --muted:#a48f73; --acc:#d9a441; --acc2:#d0573a; --line:#3d2f23 }
+body[data-track="four-notes"]{ --bg:#121216; --bg2:#1c1c24; --fg:#f2f0f6; --muted:#9c9aae; --acc:#e9e6f0; --acc2:#ff5e8a; --line:#32323f }
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--ui);font-size:17px;line-height:1.5;transition:background .9s ease,color .6s ease,--acc 1.2s ease}
+@property --acc{syntax:'<color>';inherits:true;initial-value:#f2a541}
+@property --glow{syntax:'<number>';inherits:true;initial-value:0}
+.wrap{max-width:860px;margin:0 auto;padding-block:26px 70px;padding-inline:16px}
+h1,h2,h3{margin:0;font-family:var(--display);font-weight:600;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(40px,8.6vw,80px);line-height:.98;font-variation-settings:"opsz" 144,"SOFT" 100,"WONK" 1}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin-bottom:12px}
+.lede{color:var(--muted);font-size:18px;max-width:58ch;margin:14px 0 0}
+a{color:var(--acc);text-decoration-thickness:1px;text-underline-offset:3px}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+button:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
+/* console */
+.console{margin-top:30px;background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:22px 20px 18px;transition:background .9s ease,border-color .9s ease;position:relative;overflow:hidden}
+.console::before{content:"";position:absolute;inset:-40% -20% auto -20%;height:70%;background:radial-gradient(60% 60% at 30% 40%,color-mix(in oklab,var(--acc) calc(14% + var(--glow,0) * 22%),transparent),transparent 70%);pointer-events:none;transition:background .25s}
+.np{display:flex;gap:16px;align-items:flex-start;position:relative}
+.np .num{font-family:var(--mono);font-size:13px;color:var(--acc);letter-spacing:.1em;padding-top:10px;flex:none;width:30px}
+.np .title{font-family:var(--display);font-size:clamp(28px,5.2vw,40px);line-height:1.05;font-variation-settings:"opsz" 96,"SOFT" 60}
+.np .story{font-family:var(--display);font-style:italic;font-size:17px;color:var(--fg);opacity:.85;margin-top:6px}
+.np .src{font-size:14px;color:var(--muted);margin-top:4px}
+/* route */
+.route{position:relative;height:78px;margin:22px 0 4px}
+.route .rail{position:absolute;left:0;right:0;top:36px;height:4px;background:var(--line);border-radius:2px}
+.route .fill{position:absolute;left:0;top:36px;height:4px;background:var(--acc);border-radius:2px;width:0;box-shadow:0 0 14px color-mix(in oklab,var(--acc) 70%,transparent)}
+.route .head{position:absolute;top:30px;opacity:0;transition:opacity .3s;width:16px;height:16px;border-radius:50%;background:var(--fg);transform:translateX(-50%);box-shadow:0 0 0 3px var(--bg2);pointer-events:none;transition:none}
+.route input{appearance:none;-webkit-appearance:none;position:absolute;left:0;right:0;top:22px;height:32px;width:100%;margin:0;background:transparent;cursor:pointer;z-index:3}
+.route input::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;background:transparent;border:0}
+.route input::-moz-range-thumb{width:30px;height:30px;background:transparent;border:0}
+.route input::-webkit-slider-runnable-track{height:32px;background:transparent}
+.route input::-moz-range-track{height:32px;background:transparent}
+.stop{position:absolute;top:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:0;z-index:2;width:max-content;max-width:120px}
+.stop .dot{width:12px;height:12px;border-radius:50%;background:var(--bg2);border:2px solid var(--muted);margin-top:32px;transition:transform .25s,border-color .25s,background .25s}
+.stop .lab{font-size:12px;color:var(--muted);letter-spacing:.02em;white-space:nowrap;margin-top:6px;transition:color .25s}
+.stop.up{flex-direction:column-reverse}
+.stop.up .dot{margin-top:0;margin-bottom:0}
+.stop.up .lab{margin:0 0 2px}
+.stop.on .dot{background:var(--acc);border-color:var(--acc);transform:scale(1.35);box-shadow:0 0 16px color-mix(in oklab,var(--acc) 80%,transparent)}
+.stop.on .lab{color:var(--fg);font-weight:600}
+.stop.past .dot{border-color:var(--acc);background:var(--acc)}
+.stop:hover .lab{color:var(--fg)}
+/* piano roll */
+.roll{display:block;width:100%;height:118px;border-radius:12px;background:color-mix(in oklab,var(--bg) 70%,black);margin-top:6px}
+/* now line */
+.now{min-height:70px;display:flex;align-items:center;margin-top:14px;font-family:var(--display);font-size:clamp(19px,3.3vw,25px);line-height:1.32;font-variation-settings:"opsz" 48,"SOFT" 40;font-style:italic}
+.now .w{transition:color .12s}
+.now .w.lit{color:var(--acc)}
+.now .muted{font-family:var(--ui);font-style:normal;font-size:14px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.now.fade{opacity:.45}
+/* controls */
+.ctl{display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+.nav{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--fg);border:1px solid var(--line)}
+.nav:hover,.chip:hover{border-color:var(--acc)}
+.play{width:64px;height:64px;border-radius:50%;background:var(--fg);color:var(--bg);display:grid;place-items:center;transition:transform .15s}
+.play:active{transform:scale(.95)}
+.play svg,.nav svg{width:22px;height:22px;fill:currentColor}
+.time{font-family:var(--mono);font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;margin-left:4px}
+.spacer{flex:1}
+.chips{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.chip{padding:8px 13px;font-size:13px;color:var(--muted);border:1px solid transparent;border-radius:999px}
+.chips .chip{border:0;border-radius:0}
+.chips .chip.on{background:var(--fg);color:var(--bg)}
+.chip.solo{border:1px solid var(--line)}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;z-index:9}
+.toast.show{opacity:1;transform:translateX(-50%)}
+/* tracks */
+.tracks{margin-top:30px;display:flex;flex-direction:column;gap:8px}
+.tr{display:grid;grid-template-columns:46px 1fr auto;gap:14px;align-items:center;text-align:left;padding:16px 16px 16px 0;border-radius:16px;border:1px solid transparent;position:relative;transition:background .3s,border-color .3s;width:100%}
+.tr::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:2px;background:var(--tacc)}
+.tr .n{font-family:var(--mono);font-size:13px;color:var(--muted);text-align:center;font-variant-numeric:tabular-nums}
+.tr .t{font-family:var(--display);font-size:clamp(22px,3.6vw,28px);line-height:1.1;font-variation-settings:"opsz" 72,"SOFT" 60}
+.tr .r{font-size:13px;color:var(--muted);margin-top:4px;letter-spacing:.01em}
+.tr .r b{color:var(--fg);font-weight:600}
+.tr .d{font-family:var(--mono);font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;align-self:start;padding-top:8px}
+.tr:hover{background:var(--bg2)}
+.tr.on{background:var(--bg2);border-color:var(--line)}
+.tr.on .t{color:var(--acc)}
+/* folds */
+.fold{margin-top:22px;border-top:1px solid var(--line);padding:4px 0}
+.fold summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;padding:16px 0;font-family:var(--display);font-size:24px;font-variation-settings:"opsz" 72,"SOFT" 50}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary::after{content:"+";font-family:var(--mono);color:var(--acc);font-size:22px}
+.fold[open] summary::after{content:"–"}
+.fold .body{padding-bottom:18px;color:var(--fg)}
+.fold p{margin:0 0 12px;max-width:68ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.card{background:var(--bg2);border-radius:14px;padding:14px 16px;min-width:0}
+.card .k{font-family:var(--mono);font-size:11px;color:var(--acc);letter-spacing:.1em;text-transform:uppercase}
+.card h3{font-size:19px;margin:4px 0 6px}
+.card p{font-size:15px;color:var(--muted);margin:0}
+blockquote{margin:14px 0;padding:12px 18px;border-left:3px solid var(--acc);background:var(--bg2);border-radius:0 12px 12px 0;font-family:var(--display);font-size:19px;line-height:1.4;font-style:italic}
+blockquote cite{display:block;font-family:var(--ui);font-style:normal;font-size:14px;color:var(--muted);margin-top:8px}
+.vids{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+.vids li{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:10px;min-width:0}
+.vids .v{font-weight:600}
+.vids small{color:var(--muted);display:block;font-size:14px}
+.vids .views{font-family:var(--mono);font-size:12px;color:var(--muted);white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.tablewrap{overflow-x:auto}
+.credit{margin-top:34px;color:var(--muted);font-size:14px;max-width:62ch;line-height:1.5}
+.foot{margin-top:14px;color:var(--muted);font-size:13px;font-family:var(--mono);letter-spacing:.02em}
+.foot kbd{border:1px solid var(--line);border-radius:4px;padding:1px 5px;font-family:var(--mono);font-size:12px}
+@media (max-width:520px){ .stop .lab{font-size:10.5px} .roll{height:92px} .np .num{display:none} .tr{grid-template-columns:34px 1fr auto;gap:10px} .time{order:5;width:100%;margin:0} }
+@media (prefers-reduced-motion: reduce){ *{transition:none !important} }
+.shot body{background:var(--bg)}.shot header,.shot .tracks,.shot .credit,.shot .foot,.shot .stop .lab,.shot .np .src{display:none}.shot .wrap{max-width:1080px;padding-block:44px 0}.shot .console{margin-top:0}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Five trips &middot; after Jon Batiste</div>
+    <h1>The Blues Was Already There</h1>
+    <p class="lede">Five tunes you already know, played straight, then taken somewhere: Havana, a 1955 slow dance, a Harlem house party, a New Orleans parade, a 1976 dance floor. A narrator rides along and points out the window. The line below is the route; press a stop to jump there.</p>
+  </header>
+
+  <section class="console" id="console" aria-label="Player">
+    <div class="np">
+      <div class="num" id="npNum">01</div>
+      <div class="meta">
+        <div class="title" id="npTitle">&nbsp;</div>
+        <div class="story" id="npStory"></div>
+        <div class="src" id="npSrc"></div>
+      </div>
+    </div>
+    <div class="route" id="route">
+      <div class="rail"></div><div class="fill" id="fill"></div><div class="head" id="head"></div>
+      <div id="stops"></div>
+      <input type="range" id="seek" min="0" max="1000" value="0" step="1" aria-label="Seek">
+    </div>
+    <canvas id="roll" class="roll" aria-hidden="true"></canvas>
+    <div class="now" id="now"><span class="muted" id="nowMuted">Press play</span><span id="nowText"></span></div>
+    <div class="ctl">
+      <button class="nav" id="prev" aria-label="Previous track"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></button>
+      <button class="play" id="play" aria-label="Play"><svg viewBox="0 0 24 24"><path id="playIcon" d="M8 5v14l11-7z"/></svg></button>
+      <button class="nav" id="next" aria-label="Next track"><svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/></svg></button>
+      <div class="time"><span id="tCur">0:00</span> / <span id="tDur">0:00</span></div>
+      <div class="spacer"></div>
+      <div class="chips" role="group" aria-label="Narration"><button class="chip on" id="modeNarr">Narrated</button><button class="chip" id="modeInst">Music only</button></div>
+      <button class="chip solo" id="share">Copy link</button>
+    </div>
+    <audio id="audio" preload="metadata"></audio>
+  </section>
+
+  <section class="tracks" id="tracks" aria-label="Tracks"></section>
+
+  <p class="credit">Five tunes you know, played by code: a sampled concert grand, an upright bass and hand percussion, with a narrator riding along. Made after <a href="https://www.youtube.com/shorts/Sdj_LnXTeQE">Jon Batiste's piano shorts</a>.<span id="dl" hidden> &middot; <a href="blues-inside.zip" download>Download the MP3s</a></span></p>
+  <p class="foot"><kbd>space</kbd> play &middot; <kbd>←</kbd><kbd>→</kbd> seek 5s &middot; <kbd>↑</kbd><kbd>↓</kbd> track &middot; <kbd>1</kbd>–<kbd>5</kbd> jump &middot; <kbd>n</kbd> narration</p>
+</div>
+<div class="toast" id="toast">Link copied</div>
+
+<script>
+const TRACKS = /*__DATA__*/null;
+const Q = new URLSearchParams(location.search); const FORCE_T = Q.has('t') ? +Q.get('t') : null;
+if (Q.has('shot')) document.documentElement.classList.add('shot');
+const $ = id => document.getElementById(id);
+const audio = $('audio'), seek = $('seek');
+let cur = 0, mode = 'narr', seeking = false, lastLine = -1, lineHide = 0, curTint = null, glow = 0;
+try { const m = localStorage.getItem('bwat-mode'); if (m === 'inst' || m === 'narr') mode = m; } catch (e) {}
+const fmt = s => { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+const src = (t, m) => 'audio/' + t.slug + (m === 'inst' ? '-instrumental' : '') + '.mp3';
+const stopsOf = t => t.markers.filter(m => m.label !== '…');
+const routeStr = t => stopsOf(t).map(m => m.short).join(' → ');
+
+function renderTracks() {
+  $('tracks').innerHTML = TRACKS.map((t, i) => `<button class="tr" data-i="${i}" id="tr-${t.slug}" style="--tacc:${t.pal.acc}"><span class="n">${String(i + 1).padStart(2, '0')}</span><span><div class="t">${t.title}</div><div class="r"><b>${t.source}</b><br>${routeStr(t)}</div></span><span class="d">${fmt(t.duration)}</span></button>`).join('');
+  document.querySelectorAll('.tr').forEach(b => b.addEventListener('click', () => load(+b.dataset.i, true)));
+}
+function renderStops(t) {
+  const stops = stopsOf(t);
+  $('stops').innerHTML = stops.map((m, i) => `<button class="stop ${i % 2 ? 'up' : ''}" style="left:${(m.t / t.duration * 100).toFixed(2)}%" data-t="${m.t}" title="${m.label}"><span class="dot"></span><span class="lab">${m.short}</span></button>`).join('');
+  document.querySelectorAll('.stop').forEach(b => b.addEventListener('click', e => { e.preventDefault(); audio.currentTime = +b.dataset.t; if (audio.paused) play(); }));
+}
+function renderNow(t, i) {
+  const l = t.lines[i]; if (!l) { $('nowText').innerHTML = ''; return; }
+  $('nowText').innerHTML = l.words.map((w, j) => `<span class="w" id="w-${j}">${w[0]}</span>`).join(' ');
+}
+function load(i, autoplay) {
+  cur = (i + TRACKS.length) % TRACKS.length; const t = TRACKS[cur];
+  document.body.dataset.track = t.slug; document.body.style.removeProperty('--acc'); curTint = null;
+  $('npNum').textContent = String(cur + 1).padStart(2, '0'); $('npTitle').textContent = t.title; $('npStory').textContent = t.story; $('npSrc').textContent = t.source + ' · ' + t.style;
+  $('tDur').textContent = fmt(t.duration); $('tCur').textContent = '0:00'; seek.value = 0; $('fill').style.width = '0%'; $('head').style.left = '0%';
+  renderStops(t); lastLine = -1; $('nowText').innerHTML = ''; $('nowMuted').textContent = 'Press play';
+  document.querySelectorAll('.tr').forEach(b => b.classList.toggle('on', +b.dataset.i === cur));
+  try { history.replaceState(null, '', '#' + t.slug); } catch (e) {}
+  audio.src = src(t, mode); audio.load();
+  if (autoplay) play();
+}
+function setIcon(p) { $('playIcon').setAttribute('d', p ? 'M6 5h4v14H6zM14 5h4v14h-4z' : 'M8 5v14l11-7z'); $('play').setAttribute('aria-label', p ? 'Pause' : 'Play'); }
+function play() { audio.play().then(() => setIcon(true)).catch(() => setIcon(false)); }
+function pause() { audio.pause(); setIcon(false); }
+$('play').addEventListener('click', () => audio.paused ? play() : pause());
+$('prev').addEventListener('click', () => load(cur - 1, !audio.paused));
+$('next').addEventListener('click', () => load(cur + 1, !audio.paused));
+audio.addEventListener('ended', () => load(cur + 1, true));
+audio.addEventListener('play', () => setIcon(true)); audio.addEventListener('pause', () => setIcon(false));
+seek.addEventListener('input', () => { seeking = true; const t = TRACKS[cur]; const x = seek.value / 1000; $('tCur').textContent = fmt(x * t.duration); $('fill').style.width = (x * 100) + '%'; $('head').style.left = (x * 100) + '%'; });
+seek.addEventListener('change', () => { audio.currentTime = seek.value / 1000 * TRACKS[cur].duration; seeking = false; });
+function setMode(m) {
+  if (m === mode) return; const pos = audio.currentTime, wasPlaying = !audio.paused; mode = m;
+  try { localStorage.setItem('bwat-mode', m); } catch (e) {}
+  $('modeNarr').classList.toggle('on', m === 'narr'); $('modeInst').classList.toggle('on', m === 'inst');
+  audio.src = src(TRACKS[cur], m); audio.load();
+  audio.addEventListener('loadedmetadata', () => { audio.currentTime = pos; if (wasPlaying) play(); }, { once: true });
+}
+$('modeNarr').addEventListener('click', () => setMode('narr')); $('modeInst').addEventListener('click', () => setMode('inst'));
+$('share').addEventListener('click', () => {
+  const url = location.href.split('#')[0] + '#' + TRACKS[cur].slug;
+  const done = () => { const tst = $('toast'); tst.classList.add('show'); setTimeout(() => tst.classList.remove('show'), 1600); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done).catch(() => { window.prompt && window.prompt('Copy this link', url); });
+});
+document.addEventListener('keydown', e => {
+  if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+  if (e.code === 'Space') { e.preventDefault(); audio.paused ? play() : pause(); }
+  else if (e.key === 'ArrowRight') audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 5);
+  else if (e.key === 'ArrowLeft') audio.currentTime = Math.max(0, audio.currentTime - 5);
+  else if (e.key === 'ArrowDown') load(cur + 1, !audio.paused);
+  else if (e.key === 'ArrowUp') load(cur - 1, !audio.paused);
+  else if (e.key >= '1' && e.key <= '5') load(+e.key - 1, true);
+  else if (e.key === 'n' || e.key === 'N') setMode(mode === 'narr' ? 'inst' : 'narr');
+});
+/* piano roll */
+const roll = $('roll'), ctx = roll.getContext('2d');
+function sizeRoll() { const r = roll.getBoundingClientRect(); const dpr = Math.min(2, window.devicePixelRatio || 1); roll.width = Math.round(r.width * dpr); roll.height = Math.round(r.height * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+window.addEventListener('resize', sizeRoll); sizeRoll();
+const cssVar = n => getComputedStyle(document.body).getPropertyValue(n).trim();
+function drawRoll(t, now) {
+  const W = roll.getBoundingClientRect().width, H = roll.getBoundingClientRect().height;
+  ctx.clearRect(0, 0, W, H);
+  const pre = 3.0, post = 9.0, span = pre + post, x0 = now - pre;
+  const xOf = tt => (tt - x0) / span * W; const yOf = p => H - 6 - (p - 24) / (100 - 24) * (H - 12);
+  const acc = cssVar('--acc'), acc2 = cssVar('--acc2'), fg = cssVar('--fg'), muted = cssVar('--muted');
+  ctx.globalAlpha = 0.08; ctx.strokeStyle = fg; ctx.lineWidth = 1;
+  for (let p = 24; p <= 100; p += 12) { const y = Math.round(yOf(p)) + .5; ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+  // beat grid: bars brighter than beats; the spacing shows the groove changing
+  const beats = t.beats || []; ctx.lineWidth = 1;
+  for (let i = 0; i < beats.length; i++) { const bt = beats[i]; if (bt[0] < x0) continue; if (bt[0] > now + post) break;
+    const bx = Math.round(xOf(bt[0])) + .5; ctx.globalAlpha = bt[1] === 2 ? 0.22 : 0.08; ctx.strokeStyle = fg; ctx.beginPath(); ctx.moveTo(bx, 0); ctx.lineTo(bx, H); ctx.stroke(); }
+  ctx.globalAlpha = 1;
+  const notes = t.notes || [], perc = t.perc || [];
+  for (let i = 0; i < notes.length; i++) {
+    const n = notes[i]; if (n[0] > now + post) break; if (n[0] + n[1] < x0) continue;
+    const x = xOf(n[0]), w = Math.max(2, (n[1] / span) * W), y = yOf(n[2]);
+    const playing = n[0] <= now && n[0] + n[1] >= now;
+    ctx.fillStyle = n[3] === 0 ? acc : n[3] === 1 ? acc2 : fg;
+    ctx.globalAlpha = n[0] > now ? 0.55 : playing ? 1 : 0.35;
+    ctx.beginPath(); ctx.roundRect(x, y - 2, w, 4, 2); ctx.fill();
+  }
+  ctx.fillStyle = muted;
+  for (let i = 0; i < perc.length; i++) { const p = perc[i]; if (p[0] > now + post) break; if (p[0] < x0) continue; ctx.globalAlpha = p[0] > now ? 0.45 : 0.8; ctx.fillRect(xOf(p[0]), H - 4, 2, 4); }
+  ctx.globalAlpha = 1; ctx.strokeStyle = fg; ctx.lineWidth = 1.5; const px = xOf(now) + .5; ctx.beginPath(); ctx.moveTo(px, 0); ctx.lineTo(px, H); ctx.stroke();
+}
+function tick() {
+  const t = TRACKS[cur], ct = FORCE_T ?? (audio.currentTime || 0);
+  $('head').style.opacity = (ct > 0.2) ? 1 : 0;
+  if (!seeking) { const x = t.duration ? ct / t.duration : 0; seek.value = Math.round(x * 1000); $('fill').style.width = (x * 100) + '%'; $('head').style.left = (x * 100) + '%'; $('tCur').textContent = fmt(ct); }
+  const stops = stopsOf(t); let ci = 0; stops.forEach((m, i) => { if (ct >= m.t) ci = i; });
+  const tint = stops[ci] && stops[ci].tint; const want = tint || t.pal.acc;
+  if (want !== curTint) { curTint = want; document.body.style.setProperty('--acc', want); }
+  const L = t.loud || []; const li = Math.min(L.length - 1, Math.floor(ct / 0.2)); const lv = L.length ? L[li] : 0;
+  glow += (lv - glow) * 0.15; document.body.style.setProperty('--glow', glow.toFixed(3));
+  document.querySelectorAll('.stop').forEach((b, i) => { b.classList.toggle('on', i === ci); b.classList.toggle('past', i < ci); });
+  let now = -1; t.lines.forEach((l, i) => { if (ct >= l.t && ct <= l.end + 1.6) now = i; });
+  const nowEl = $('now');
+  if (now >= 0) {
+    if (now !== lastLine) { renderNow(t, now); lastLine = now; }
+    $('nowMuted').textContent = ''; const l = t.lines[now];
+    l.words.forEach((w, j) => { const el = $('w-' + j); if (el) el.classList.toggle('lit', ct >= l.t + w[1] && ct <= l.t + w[2] + 0.1); });
+    nowEl.classList.toggle('fade', ct > l.end + 0.2);
+  } else {
+    if (lastLine !== -1) { $('nowText').innerHTML = ''; lastLine = -1; }
+    const m = stops[ci]; $('nowMuted').textContent = audio.paused && ct === 0 ? 'Press play' : (m ? m.label : ''); nowEl.classList.remove('fade');
+  }
+  drawRoll(t, ct);
+  requestAnimationFrame(tick);
+}
+renderTracks(); $('modeNarr').classList.toggle('on', mode === 'narr'); $('modeInst').classList.toggle('on', mode === 'inst');
+const hash = (location.hash || '').slice(1); const hi = TRACKS.findIndex(t => t.slug === hash);
+load(hi >= 0 ? hi : 0, false); requestAnimationFrame(tick);
+if (Q.has('shot')) setIcon(true);
+if (location.hostname.endsWith('.ts.net') || location.hostname === '127.0.0.1') { const d = $('dl'); if (d) d.hidden = false; }
+</script>
